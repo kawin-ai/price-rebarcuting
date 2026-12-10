@@ -1,0 +1,102 @@
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; background: #e9e9e6; color: #1c1c1c;
+  font-family: "Sarabun", "Leelawadee UI", "Leelawadee", Tahoma, sans-serif;
+  font-size: 12.5px; line-height: 1.55;
+}
+.toolbar {
+  display: flex; gap: 14px; align-items: center; padding: 10px 16px;
+  background: #fff; border-bottom: 1px solid #d0d0cc; position: sticky; top: 0; z-index: 5;
+  font-size: 13px; color: #555;
+}
+.toolbar button {
+  font: inherit; font-weight: 600; padding: 7px 16px; border: 0; border-radius: 4px;
+  background: #1f2d3d; color: #fff; cursor: pointer;
+}
+.sheet {
+  position: relative; width: 210mm; min-height: 297mm; margin: 16px auto; padding: 14mm 12mm;
+  background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.18); overflow: hidden;
+}
+.sheet.wide { width: 297mm; min-height: 210mm; padding: 10mm; }
+.strong { font-weight: 600; }
+.label { color: #f08a24; }
+.gap { margin-top: 12px; }
+.corner {
+  position: absolute; top: 0; right: 0; width: 0; height: 0;
+  border-top: 26mm solid #f4973b; border-left: 24mm solid transparent;
+}
+
+/* ---------- ใบเสนอราคา ---------- */
+.head { display: flex; justify-content: space-between; gap: 10mm; margin-bottom: 8mm; }
+.company { flex: 1; padding-top: 16mm; }
+.meta { width: 82mm; margin-right: 8mm; }
+.meta h1 {
+  margin: 0 0 3mm; padding-bottom: 2mm; text-align: center; font-size: 22px; font-weight: 500;
+  color: #f08a24; border-bottom: 1px solid #cfcfcf;
+}
+.meta table { width: 100%; border-collapse: collapse; }
+.meta th { width: 30mm; text-align: left; font-weight: 400; color: #f08a24; padding: 0 2mm; }
+.meta td { padding: 0; }
+.meta tr.sep th, .meta tr.sep td { padding-top: 3mm; }
+.meta tr.sep { border-top: 1px solid #cfcfcf; }
+.meta tr:nth-last-child(2) th, .meta tr:nth-last-child(2) td { padding-bottom: 3mm; }
+
+table.items { width: 100%; border-collapse: collapse; }
+.items thead { display: table-header-group; }
+.items th {
+  font-weight: 600; padding: 2mm; border-top: 1px solid #cfcfcf; border-bottom: 1px solid #cfcfcf;
+  text-align: left;
+}
+.items td { padding: 2mm; vertical-align: top; border-bottom: 1px solid #cfcfcf; }
+.items tr { break-inside: avoid; }
+.items .c { text-align: center; width: 12mm; }
+.items .r { text-align: right; white-space: nowrap; }
+.items th.r { text-align: right; }
+.items td.unit { width: 12mm; padding-left: 0; white-space: nowrap; }
+.items td.desc { width: 50%; }
+
+.after { break-inside: avoid; }
+.totals { margin: 5mm 0 0 auto; border-collapse: collapse; }
+.totals th { font-weight: 400; color: #f08a24; text-align: right; padding: 1mm 8mm 1mm 0; }
+.totals td { text-align: right; padding: 1mm 0; white-space: nowrap; }
+.baht { margin-top: -5mm; }
+.notes { font-size: 12px; }
+.signs { display: flex; justify-content: space-between; margin-top: 22mm; }
+.signs > div { width: 74mm; }
+.signs .for { margin-bottom: 20mm; }
+.signs > div:last-child .for { text-align: right; }
+.signs .lines { display: flex; gap: 4mm; }
+.signs .lines span { flex: 1; text-align: center; border-top: 1px solid #cfcfcf; padding-top: 1mm; }
+
+/* ---------- Bar Cutting List ---------- */
+table.bcl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.bcl th, .bcl td { border: 1px solid #222; text-align: center; vertical-align: middle; padding: 1mm 1.5mm; }
+.bcl th.title { text-align: left; font-size: 20px; font-weight: 800; letter-spacing: .5px; padding: 1.5mm 3mm; border-bottom-width: 2px; }
+.bcl .proj th { text-align: left; font-weight: 700; border-left: 0; border-right: 0; }
+.bcl .proj th:first-child { border-left: 1px solid #222; }
+.bcl .proj th:last-child { border-right: 1px solid #222; text-align: right; }
+.bcl .proj span { font-weight: 400; }
+.bcl .cols th { background: #d9dee6; font-weight: 700; line-height: 1.3; }
+.bcl tbody tr { break-inside: avoid; height: 31mm; }
+.bcl td:nth-child(3) { width: 84mm; padding: 0; }
+.diagram {
+  position: relative; display: grid; grid-template-columns: 11mm 1fr 11mm;
+  grid-template-rows: repeat(7, 4mm); width: 84mm; margin: 1mm auto; font-size: 11px; line-height: 4mm;
+}
+.diagram img { grid-column: 2; grid-row: 1 / 8; width: 100%; height: 28mm; object-fit: fill; }
+.diagram .l { grid-column: 1; text-align: right; padding-right: 1mm; }
+.diagram .r { grid-column: 3; text-align: left; padding-left: 1mm; }
+.summary { margin: 5mm 0 0 auto; border-collapse: collapse; font-size: 12px; break-inside: avoid; }
+.summary th, .summary td { border: 1px solid #222; padding: .8mm 3mm; text-align: right; font-weight: 400; }
+.summary th { text-align: left; }
+.summary tr:last-child th, .summary tr:last-child td { font-weight: 700; }
+
+@page { size: A4 portrait; margin: 12mm 10mm 14mm; }
+@media print {
+  body { background: #fff; }
+  .toolbar { display: none; }
+  .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; overflow: visible; }
+  .sheet.wide { width: auto; min-height: 0; padding: 0; }
+  .corner { top: -12mm; right: -10mm; }
+}
